@@ -1,0 +1,20 @@
+{
+  "name": "hallucination-aware-prompting",
+  "version": "1.0.0",
+  "description": "Hallucination-Aware Prompt Generation Using Evidence-Based Verification — Semester 5 Prompt Engineering Project",
+  "main": "src/server.js",
+  "type": "module",
+  "scripts": {
+    "start": "node src/server.js",
+    "benchmark": "node scripts/run-benchmark.js",
+    "test": "node --test tests/*.test.js"
+  },
+  "keywords": [
+    "prompt-engineering",
+    "hallucination-detection",
+    "evidence-verification",
+    "chain-of-verification",
+    "llm-evaluation"
+  ],
+  "license": "MIT"
+}

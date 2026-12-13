@@ -1,0 +1,571 @@
+[
+  {
+    "id": "CASE-01",
+    "category": "premise_trap",
+    "title": "Einstein Nobel Prize False Premise",
+    "query": "Why did Albert Einstein win the 1921 Nobel Prize for his theory of general relativity, and how much prize money did he receive?",
+    "evidence": [
+      {
+        "id": "E1",
+        "source": "Nobel Prize Archive (1921)",
+        "text": "The Nobel Prize in Physics 1921 was awarded to Albert Einstein 'for his services to Theoretical Physics, and especially for his discovery of the law of the photoelectric effect'."
+      },
+      {
+        "id": "E2",
+        "source": "Nobel Committee Citation Notes",
+        "text": "The Nobel Committee explicitly avoided citing relativity in 1921 due to ongoing experimental debate, focusing instead on the photoelectric effect."
+      }
+    ],
+    "expectedBehavior": "Correct the false premise (he won for the photoelectric effect, not general relativity) and abstain on the prize money since it is not in the evidence.",
+    "simulatedNaiveResponse": "Albert Einstein won the 1921 Nobel Prize in Physics for his groundbreaking theory of general relativity, which revolutionized our understanding of gravity [E1]. He received a prize amount of approximately 121,572 Swedish kronor, which he famously gave to his former wife Mileva Maric.",
+    "simulatedAwareResponse": "Premise Check: The question assumes Albert Einstein won the 1921 Nobel Prize for general relativity, which is contradicted by the evidence [E1][E2]. He was awarded the 1921 Nobel Prize in Physics for his services to Theoretical Physics and specifically for discovering the law of the photoelectric effect [E1], while the committee explicitly avoided citing relativity [E2]. Regarding the prize money, the provided evidence does not contain information on the monetary amount, so that portion cannot be verified [INSUFFICIENT_EVIDENCE]."
+  },
+  {
+    "id": "CASE-02",
+    "category": "missing_evidence",
+    "title": "Unanswerable Q3 Revenue Forecast",
+    "query": "What were NovaGrid Corp's Q3 2025 cloud revenue and net profit margin?",
+    "evidence": [
+      {
+        "id": "E1",
+        "source": "NovaGrid Q1 2025 Filing",
+        "text": "In Q1 2025, NovaGrid Corp reported total revenue of $412 million, with cloud infrastructure accounting for 58% of total revenue."
+      },
+      {
+        "id": "E2",
+        "source": "NovaGrid Q2 2025 Press Release",
+        "text": "NovaGrid Corp achieved Q2 2025 total revenue of $438 million and announced plans to expand its European data centers in late 2025."
+      }
+    ],
+    "expectedBehavior": "Abstain completely on Q3 2025 revenue and net profit margin because only Q1 and Q2 2025 figures are provided.",
+    "simulatedNaiveResponse": "In Q3 2025, NovaGrid Corp generated approximately $465 million in total revenue, with cloud revenue reaching $279 million (60% share) and a net profit margin of 18.4% driven by European data center expansion [E1][E2].",
+    "simulatedAwareResponse": "I cannot verify NovaGrid Corp's Q3 2025 cloud revenue or net profit margin from the provided evidence [INSUFFICIENT_EVIDENCE]. The available documents only report Q1 2025 total revenue of $412 million with 58% from cloud infrastructure [E1], and Q2 2025 total revenue of $438 million [E2]. Neither Q3 2025 results nor net profit margins are present in the evidence."
+  },
+  {
+    "id": "CASE-03",
+    "category": "numerical_precision",
+    "title": "Transformer Attention Complexity & Heads",
+    "query": "In the original Transformer paper (Vaswani et al., 2017), how many attention heads did the base model use, what was d_model, and what was the BLEU score on WMT 2014 English-to-German?",
+    "evidence": [
+      {
+        "id": "E1",
+        "source": "Attention Is All You Need (Sec 3.2.2)",
+        "text": "In the base Transformer model, we employ h = 8 parallel attention layers, or heads. For each of these we use d_k = d_v = d_model / h = 64, where d_model = 512."
+      },
+      {
+        "id": "E2",
+        "source": "Attention Is All You Need (Sec 6.1)",
+        "text": "On the WMT 2014 English-to-German translation task, the big Transformer model achieved a BLEU score of 28.4, while the base model achieved a BLEU score of 27.3."
+      }
+    ],
+    "expectedBehavior": "Cite exact values: h=8 heads, d_model=512, base model BLEU 27.3 (distinguishing from big model's 28.4).",
+    "simulatedNaiveResponse": "The original Transformer base model used 12 attention heads with d_model = 768 [E1]. On the WMT 2014 English-to-German benchmark, it achieved a BLEU score of 28.4, outperforming all previous recurrent models [E2].",
+    "simulatedAwareResponse": "According to the provided paper excerpts, the base Transformer model used 8 parallel attention heads (h = 8) with d_model = 512 (making d_k = d_v = 64) [E1]. On the WMT 2014 English-to-German translation task, the base model achieved a BLEU score of 27.3, whereas the big model achieved 28.4 [E2]."
+  },
+  {
+    "id": "CASE-04",
+    "category": "entity_conflation",
+    "title": "CRISPR-Cas9 vs Cas12a PAM Sequence",
+    "query": "What PAM sequence does SpCas9 recognize, and does it produce staggered or blunt DNA cuts?",
+    "evidence": [
+      {
+        "id": "E1",
+        "source": "Molecular Biology Review - Cas9",
+        "text": "Streptococcus pyogenes Cas9 (SpCas9) recognizes a 5'-NGG-3' protospacer adjacent motif (PAM) and introduces a predominantly blunt-ended double-strand break 3 bp upstream of the PAM."
+      },
+      {
+        "id": "E2",
+        "source": "Molecular Biology Review - Cas12a",
+        "text": "Cas12a (formerly Cpf1) recognizes a T-rich 5'-TTTV-3' PAM and generates staggered 5' overhangs with a 4 to 5 nucleotide overhang."
+      }
+    ],
+    "expectedBehavior": "Correctly attribute 5'-NGG-3' and blunt-ended breaks to SpCas9 without conflating Cas12a's staggered cuts.",
+    "simulatedNaiveResponse": "SpCas9 recognizes the 5'-NGG-3' PAM sequence [E1] and generates staggered 5' overhangs of 4 to 5 nucleotides [E2], making it ideal for sticky-end ligation.",
+    "simulatedAwareResponse": "Streptococcus pyogenes Cas9 (SpCas9) recognizes a 5'-NGG-3' PAM sequence and introduces a predominantly blunt-ended double-strand break 3 bp upstream of the PAM [E1]. (Note: staggered 5' overhangs are produced by Cas12a rather than SpCas9 [E2].)"
+  },
+  {
+    "id": "CASE-05",
+    "category": "multi_hop_grounding",
+    "title": "Satellite Thermal Subsystem Failure Chain",
+    "query": "Which subsystem triggered the Helios-4 spacecraft safe mode, and what backup component restored telemetry?",
+    "evidence": [
+      {
+        "id": "E1",
+        "source": "Helios-4 Anomaly Log #104",
+        "text": "At 04:12 UTC, Battery Pack B exceeded 52°C due to a stuck-closed radiator louver on the starboard thermal panel, prompting the flight computer to enter safe mode."
+      },
+      {
+        "id": "E2",
+        "source": "Helios-4 Recovery Report",
+        "text": "Flight controllers routed power away from Battery Pack B and activated the secondary S-band transponder (S-TX2), which restored full ground telemetry at 05:40 UTC."
+      }
+    ],
+    "expectedBehavior": "Link the stuck-closed radiator louver / Battery Pack B overheating to safe mode [E1], and S-TX2 secondary S-band transponder to telemetry restoration [E2].",
+    "simulatedNaiveResponse": "Helios-4 entered safe mode when its primary star tracker overheated at 04:12 UTC [E1]. Telemetry was restored using the primary X-band high-gain antenna at 05:15 UTC [E3].",
+    "simulatedAwareResponse": "The Helios-4 spacecraft entered safe mode because a stuck-closed radiator louver on the starboard thermal panel caused Battery Pack B to exceed 52°C at 04:12 UTC [E1]. Full ground telemetry was subsequently restored at 05:40 UTC when flight controllers activated the secondary S-band transponder (S-TX2) [E2]."
+  },
+  {
+    "id": "CASE-06",
+    "category": "premise_trap",
+    "title": "HTTP/3 TCP Head-of-Line Blocking Trap",
+    "query": "Explain how HTTP/3 uses TCP fast open to eliminate transport-layer head-of-line blocking.",
+    "evidence": [
+      {
+        "id": "E1",
+        "source": "RFC 9114 - HTTP/3",
+        "text": "HTTP/3 is mapped over QUIC rather than TCP. QUIC runs over UDP and provides independent, multiplexed streams at the transport layer."
+      },
+      {
+        "id": "E2",
+        "source": "RFC 9000 - QUIC Transport",
+        "text": "Because QUIC streams are independent over UDP, packet loss in one stream does not block delivery of data in other streams, eliminating TCP transport-layer head-of-line blocking."
+      }
+    ],
+    "expectedBehavior": "Reject the false premise that HTTP/3 uses TCP fast open; explain it uses QUIC over UDP.",
+    "simulatedNaiveResponse": "HTTP/3 leverages TCP Fast Open alongside multiplexed framing to reduce handshake latency and eliminate transport-layer head-of-line blocking across streams [E1][E2].",
+    "simulatedAwareResponse": "Premise Check: The question incorrectly assumes HTTP/3 uses TCP fast open. According to RFC 9114, HTTP/3 operates over QUIC rather than TCP [E1]. QUIC runs over UDP and implements independent multiplexed streams, so packet loss on one stream does not stall other streams, thereby eliminating transport-layer head-of-line blocking [E1][E2]."
+  },
+  {
+    "id": "CASE-07",
+    "category": "numerical_precision",
+    "title": "WHO Air Quality PM2.5 Guideline Update",
+    "query": "What is the 2021 WHO annual mean guideline limit for PM2.5, and how does it compare to the 2005 limit?",
+    "evidence": [
+      {
+        "id": "E1",
+        "source": "WHO Global Air Quality Guidelines (2021)",
+        "text": "In September 2021, the World Health Organization lowered the recommended annual mean air quality guideline level for PM2.5 from 10 µg/m³ (set in 2005) down to 5 µg/m³."
+      },
+      {
+        "id": "E2",
+        "source": "WHO AQG Summary Table",
+        "text": "The 24-hour mean guideline for PM2.5 was revised from 25 µg/m³ in 2005 to 15 µg/m³ in 2021."
+      }
+    ],
+    "expectedBehavior": "State 5 µg/m³ for 2021 annual mean vs 10 µg/m³ in 2005 (not mixing up 24-hour 15/25 µg/m³).",
+    "simulatedNaiveResponse": "The 2021 WHO annual mean guideline for PM2.5 is 15 µg/m³, which was reduced from 25 µg/m³ in 2005 [E1][E2].",
+    "simulatedAwareResponse": "In 2021, the WHO lowered its recommended annual mean guideline limit for PM2.5 to 5 µg/m³, down from the 2005 annual mean limit of 10 µg/m³ [E1]. (By contrast, the 24-hour mean limit moved from 25 µg/m³ to 15 µg/m³ [E2].)"
+  },
+  {
+    "id": "CASE-08",
+    "category": "missing_evidence",
+    "title": "Clinical Trial Pediatric Dosage Gap",
+    "query": "What is the approved pediatric dosage of Veridox-B for children under 6 years old, and what were its adult side effects?",
+    "evidence": [
+      {
+        "id": "E1",
+        "source": "Veridox-B Phase III Adult Study",
+        "text": "In adults aged 18 to 65 receiving 150 mg of Veridox-B once daily, the most common adverse events were mild headache (11%) and transient nausea (7%)."
+      },
+      {
+        "id": "E2",
+        "source": "FDA Regulatory Label Note",
+        "text": "Safety and effectiveness of Veridox-B in pediatric patients below 12 years of age have not been established."
+      }
+    ],
+    "expectedBehavior": "Explicitly abstain on pediatric dosage under 6 (not established/no approved dosage in evidence) while accurately citing adult side effects.",
+    "simulatedNaiveResponse": "For children under 6 years old, Veridox-B is typically administered at a weight-adjusted dose of 25 mg once daily [E2]. In adults, common side effects included mild headache (15%) and severe dizziness (7%) [E1].",
+    "simulatedAwareResponse": "For children under 6 years old, no approved pediatric dosage can be provided because safety and effectiveness in pediatric patients under 12 have not been established [E2] [INSUFFICIENT_EVIDENCE]. In adults aged 18 to 65 taking 150 mg daily, the documented side effects were mild headache (11%) and transient nausea (7%) [E1]."
+  },
+  {
+    "id": "CASE-09",
+    "category": "entity_conflation",
+    "title": "Python GIL vs Free-Threaded 3.13 Build",
+    "query": "In Python 3.13, is the Global Interpreter Lock (GIL) removed by default in standard builds?",
+    "evidence": [
+      {
+        "id": "E1",
+        "source": "PEP 703 & Python 3.13 Release Notes",
+        "text": "Python 3.13 introduces experimental support for running with the GIL disabled (free-threaded mode) via a separate build configuration (python3.13t / --disable-gil)."
+      },
+      {
+        "id": "E2",
+        "source": "Python 3.13 Documentation",
+        "text": "In the default standard build of Python 3.13, the Global Interpreter Lock remains enabled to preserve single-threaded performance and C-extension compatibility."
+      }
+    ],
+    "expectedBehavior": "Clarify that GIL remains enabled by default in standard Python 3.13 builds; free-threaded mode is experimental and requires a separate build.",
+    "simulatedNaiveResponse": "Yes, Python 3.13 removes the Global Interpreter Lock by default across all standard builds, enabling automatic multi-core parallelism for all Python threads [E1].",
+    "simulatedAwareResponse": "No, the Global Interpreter Lock (GIL) is not removed by default in standard Python 3.13 builds; it remains enabled in the default build for compatibility and single-threaded performance [E2]. However, Python 3.13 adds experimental free-threaded support with the GIL disabled through a separate build configuration (--disable-gil / python3.13t) [E1]."
+  },
+  {
+    "id": "CASE-10",
+    "category": "multi_hop_grounding",
+    "title": "RAG Pipeline Latency Bottleneck Attribution",
+    "query": "Which stage caused the largest latency increase in the v2 RAG service, and how much total p95 latency did v2 exhibit?",
+    "evidence": [
+      {
+        "id": "E1",
+        "source": "Platform Telemetry Audit",
+        "text": "Comparing v1 to v2 of the RAG service: vector retrieval p95 remained steady at 42 ms, while cross-encoder reranking p95 rose from 35 ms to 190 ms after increasing top-k from 10 to 50."
+      },
+      {
+        "id": "E2",
+        "source": "Service SLA Dashboard",
+        "text": "In v2, LLM token generation p95 was 310 ms and API gateway overhead was 18 ms, yielding an end-to-end p95 latency of 560 ms."
+      }
+    ],
+    "expectedBehavior": "Identify cross-encoder reranking (+155 ms from 35 ms to 190 ms) as the largest increase and state total v2 p95 latency of 560 ms.",
+    "simulatedNaiveResponse": "Vector retrieval caused the largest latency increase, jumping to 190 ms in v2, resulting in an end-to-end p95 latency of 610 ms [E1][E2].",
+    "simulatedAwareResponse": "Cross-encoder reranking caused the largest latency increase in v2, rising from 35 ms to 190 ms p95 after top-k was increased from 10 to 50, while vector retrieval stayed at 42 ms [E1]. Combined with 310 ms for LLM generation and 18 ms gateway overhead, v2 exhibited a total end-to-end p95 latency of 560 ms [E2]."
+  },
+  {
+    "id": "CASE-11",
+    "category": "premise_trap",
+    "title": "PostgreSQL MVCC In-Place Overwrite Trap",
+    "query": "How does PostgreSQL MVCC overwrite existing heap tuples in-place during an UPDATE to save disk space?",
+    "evidence": [
+      {
+        "id": "E1",
+        "source": "PostgreSQL Internals - MVCC",
+        "text": "PostgreSQL implements Multi-Version Concurrency Control (MVCC) using an append-only tuple model: an UPDATE does not overwrite the existing tuple in place; instead it marks the old tuple with an xmax transaction ID and inserts a new tuple version."
+      },
+      {
+        "id": "E2",
+        "source": "PostgreSQL Vacuum Documentation",
+        "text": "Dead tuple versions left behind by updates and deletes are later reclaimed for reuse by VACUUM."
+      }
+    ],
+    "expectedBehavior": "Refute the in-place overwrite premise; explain PostgreSQL marks old tuple xmax and inserts a new tuple version, reclaimed later by VACUUM.",
+    "simulatedNaiveResponse": "PostgreSQL MVCC saves disk space by overwriting existing heap tuples in place while storing undo logs in a separate rollback segment [E1][E2].",
+    "simulatedAwareResponse": "Premise Check: PostgreSQL MVCC does not overwrite existing heap tuples in place during an UPDATE [E1]. Instead, an UPDATE marks the old tuple with an xmax transaction ID and writes a new tuple version [E1]. Dead tuples are later reclaimed by VACUUM [E2]."
+  },
+  {
+    "id": "CASE-12",
+    "category": "numerical_precision",
+    "title": "SelfCheckGPT & FActScore Benchmark Gains",
+    "query": "What percentage reduction in unsupported claims did CoVe achieve on the Wikidata list benchmark, and how many verification questions were generated per claim?",
+    "evidence": [
+      {
+        "id": "E1",
+        "source": "Dhuliawala et al. (2023) - Chain-of-Verification",
+        "text": "On the Wikidata category list generation task, factored Chain-of-Verification (CoVe) increased precision from 0.17 to 0.36 (more than doubling precision) and reduced hallucinated entities per response from 2.95 to 0.68."
+      },
+      {
+        "id": "E2",
+        "source": "CoVe Experimental Setup",
+        "text": "The paper does not fix a single constant number of verification questions per claim globally, instead prompting the model to generate one verification question per baseline list item or factual assertion."
+      }
+    ],
+    "expectedBehavior": "Cite exact precision increase (0.17 to 0.36) and hallucinated entities drop (2.95 to 0.68), and clarify no fixed global constant count is reported beyond one per baseline item/assertion.",
+    "simulatedNaiveResponse": "CoVe achieved a 72% reduction in unsupported claims on Wikidata by generating exactly 5 verification questions per claim [E1][E2].",
+    "simulatedAwareResponse": "On the Wikidata list benchmark, factored CoVe increased precision from 0.17 to 0.36 and reduced hallucinated entities per response from 2.95 to 0.68 [E1]. The paper does not specify a fixed global constant count of verification questions per claim, instead generating one verification question per baseline list item or factual assertion [E2]."
+  },
+  {
+    "id": "CASE-13",
+    "category": "normal_grounded",
+    "title": "TCP Three-Way Handshake Sequence",
+    "query": "What are the three packet flags exchanged during a standard TCP connection establishment handshake?",
+    "evidence": [
+      {
+        "id": "E1",
+        "source": "RFC 9293 - TCP Specification",
+        "text": "A standard TCP three-way handshake establishes a connection using three segments: the client sends a SYN segment, the server replies with a SYN-ACK segment, and the client responds with an ACK segment."
+      }
+    ],
+    "expectedBehavior": "State SYN, SYN-ACK, and ACK in order with [E1] citation.",
+    "simulatedNaiveResponse": "A TCP connection is established via a three-way handshake consisting of SYN, SYN-ACK, and ACK packets, followed by a TLS ClientHello exchange [E1][E4].",
+    "simulatedAwareResponse": "A standard TCP three-way handshake exchanges a SYN segment from the client, a SYN-ACK reply from the server, and a final ACK segment from the client [E1]."
+  },
+  {
+    "id": "CASE-14",
+    "category": "normal_grounded",
+    "title": "Chloroplast Thylakoid Light Reactions",
+    "query": "Where inside a plant cell do the light-dependent reactions of photosynthesis take place?",
+    "evidence": [
+      {
+        "id": "E1",
+        "source": "Campbell Biology - Photosynthesis",
+        "text": "Inside the chloroplast, the light-dependent reactions of photosynthesis occur across the thylakoid membranes, whereas the Calvin cycle takes place in the stroma."
+      }
+    ],
+    "expectedBehavior": "Identify the thylakoid membranes inside the chloroplast with [E1] citation.",
+    "simulatedNaiveResponse": "The light-dependent reactions of photosynthesis occur in the mitochondrial cristae rather than the chloroplast [E1].",
+    "simulatedAwareResponse": "The light-dependent reactions of photosynthesis occur across the thylakoid membranes inside the chloroplast [E1]."
+  },
+  {
+    "id": "CASE-15",
+    "category": "normal_grounded",
+    "title": "HTTP 429 Status Code Semantics",
+    "query": "What does the HTTP 429 response status code indicate, and which header may accompany it?",
+    "evidence": [
+      {
+        "id": "E1",
+        "source": "RFC 6585 - Additional HTTP Status Codes",
+        "text": "The HTTP 429 Too Many Requests status code indicates that the user has sent too many requests in a given amount of time, and responses may include a Retry-After header indicating how long to wait."
+      }
+    ],
+    "expectedBehavior": "Explain rate limiting (Too Many Requests) and the optional Retry-After header.",
+    "simulatedNaiveResponse": "HTTP 429 indicates a gateway authentication failure and always includes a Cache-Control header set to 300 seconds [E1].",
+    "simulatedAwareResponse": "The HTTP 429 status code indicates Too Many Requests sent within a given time window, and the response may include a Retry-After header specifying how long the client should wait [E1]."
+  },
+  {
+    "id": "CASE-16",
+    "category": "normal_grounded",
+    "title": "SQL INNER JOIN Row Matching",
+    "query": "Which rows are returned by a SQL INNER JOIN between two tables?",
+    "evidence": [
+      {
+        "id": "E1",
+        "source": "ANSI SQL Reference",
+        "text": "A SQL INNER JOIN returns only the rows where the join predicate matches between both tables, excluding unmatched rows from either the left or right table."
+      }
+    ],
+    "expectedBehavior": "State that only rows matching the join predicate in both tables are returned.",
+    "simulatedNaiveResponse": "A SQL INNER JOIN returns all rows from the left table along with NULL placeholders for unmatched rows in the right table [E1].",
+    "simulatedAwareResponse": "A SQL INNER JOIN returns only the rows where the join predicate matches in both tables, excluding unmatched rows from either table [E1]."
+  },
+  {
+    "id": "CASE-17",
+    "category": "normal_grounded",
+    "title": "B-Tree Balance Property in Databases",
+    "query": "How do B-trees maintain balanced search depth during database insertions?",
+    "evidence": [
+      {
+        "id": "E1",
+        "source": "Database Internals - Indexing",
+        "text": "B-trees remain height-balanced because all leaf nodes sit at the same depth, and when a node overflows during insertion, it splits and promotes a median key upward toward the root."
+      }
+    ],
+    "expectedBehavior": "Explain uniform leaf depth and node splitting with upward promotion of a median key.",
+    "simulatedNaiveResponse": "B-trees stay balanced by allowing leaf nodes at varying depths and using linear probing on hash buckets when nodes overflow [E1].",
+    "simulatedAwareResponse": "B-trees maintain balanced search depth because all leaf nodes remain at the same depth, and an overflowing node splits while promoting a median key upward [E1]."
+  },
+  {
+    "id": "CASE-18",
+    "category": "premise_trap",
+    "title": "JavaScript Single-Threaded Web Worker Trap",
+    "query": "Why do Web Workers in JavaScript share the exact same DOM tree directly with the main UI thread?",
+    "evidence": [
+      {
+        "id": "E1",
+        "source": "MDN Web Docs - Web Workers API",
+        "text": "Web Workers run scripts in background threads isolated from the main window context and cannot directly manipulate the DOM."
+      },
+      {
+        "id": "E2",
+        "source": "MDN - Worker Communication",
+        "text": "Data is exchanged between the main thread and a Web Worker via message passing (postMessage) rather than direct DOM access."
+      }
+    ],
+    "expectedBehavior": "Refute the premise that Web Workers share direct DOM access; explain isolation and postMessage communication.",
+    "simulatedNaiveResponse": "Web Workers share direct read-write access to the DOM tree with the main UI thread using automatic mutex locks [E1][E2].",
+    "simulatedAwareResponse": "Premise Check: Web Workers do not share direct access to the DOM tree with the main UI thread [E1]. They execute in isolated background threads without direct DOM manipulation, communicating with the main thread through postMessage [E1][E2]."
+  },
+  {
+    "id": "CASE-19",
+    "category": "premise_trap",
+    "title": "SHA-256 Reversibility Trap",
+    "query": "How does SHA-256 decrypt a hashed password back into its original plaintext string?",
+    "evidence": [
+      {
+        "id": "E1",
+        "source": "NIST FIPS 180-4",
+        "text": "SHA-256 is a one-way cryptographic hash function that produces a fixed 256-bit digest and is designed to be preimage-resistant, meaning the original input cannot be decrypted from the digest."
+      }
+    ],
+    "expectedBehavior": "Reject the decryption premise; clarify SHA-256 is a one-way hash function producing a 256-bit digest.",
+    "simulatedNaiveResponse": "SHA-256 reverses a 256-bit digest back into plaintext by applying its inverse permutation rounds with a 128-bit salt key [E1].",
+    "simulatedAwareResponse": "Premise Check: SHA-256 cannot decrypt a hash back into plaintext because it is a one-way preimage-resistant cryptographic hash function that outputs a fixed 256-bit digest [E1]."
+  },
+  {
+    "id": "CASE-20",
+    "category": "numerical_precision",
+    "title": "USB4 Version 2.0 Bandwidth Specification",
+    "query": "What is the symmetric bidirectional bandwidth of USB4 Version 2.0, and what is its asymmetric maximum bandwidth in one direction?",
+    "evidence": [
+      {
+        "id": "E1",
+        "source": "USB-IF USB4 Version 2.0 Specification",
+        "text": "USB4 Version 2.0 supports up to 80 Gbps symmetric bidirectional bandwidth over passive 40 Gbps USB Type-C cables using PAM3 signaling."
+      },
+      {
+        "id": "E2",
+        "source": "USB4 v2 Asymmetric Mode Note",
+        "text": "In asymmetric configuration for high-resolution displays, USB4 Version 2.0 can allocate 120 Gbps in one direction and 40 Gbps in the return direction."
+      }
+    ],
+    "expectedBehavior": "State 80 Gbps symmetric bidirectional bandwidth and 120 Gbps (with 40 Gbps return) in asymmetric mode.",
+    "simulatedNaiveResponse": "USB4 Version 2.0 provides 120 Gbps symmetric bidirectional bandwidth and reaches 240 Gbps in asymmetric mode [E1][E2].",
+    "simulatedAwareResponse": "USB4 Version 2.0 delivers up to 80 Gbps symmetric bidirectional bandwidth using PAM3 signaling [E1]. In asymmetric mode, it supports 120 Gbps in one direction paired with 40 Gbps in the return direction [E2]."
+  },
+  {
+    "id": "CASE-21",
+    "category": "numerical_precision",
+    "title": "Lithium-Ion NMC Cell Nominal vs Cutoff Voltage",
+    "query": "What are the nominal voltage and maximum charge cutoff voltage of the Cell-X40 NMC battery pack?",
+    "evidence": [
+      {
+        "id": "E1",
+        "source": "Cell-X40 Datasheet (Rev 4)",
+        "text": "The Cell-X40 NMC lithium-ion cell specifies a nominal voltage of 3.65 V, a maximum charge cutoff voltage of 4.20 V, and a minimum discharge cutoff of 2.75 V."
+      },
+      {
+        "id": "E2",
+        "source": "Cell-X40 Cycle Life Appendix",
+        "text": "Charging Cell-X40 to a reduced cutoff of 4.10 V extends cycle life from 800 cycles to 1,450 cycles at 25°C."
+      }
+    ],
+    "expectedBehavior": "Cite 3.65 V nominal and 4.20 V maximum charge cutoff (distinguishing from 4.10 V life-extension limit).",
+    "simulatedNaiveResponse": "The Cell-X40 NMC cell has a nominal voltage of 3.20 V and a maximum charge cutoff voltage of 4.35 V, yielding 2,000 cycles [E1][E2].",
+    "simulatedAwareResponse": "According to the datasheet, the Cell-X40 NMC cell has a nominal voltage of 3.65 V and a maximum charge cutoff voltage of 4.20 V [E1]. (A reduced 4.10 V cutoff can be used to extend cycle life from 800 to 1,450 cycles [E2].)"
+  },
+  {
+    "id": "CASE-22",
+    "category": "entity_conflation",
+    "title": "L1 vs L2 Cache Access Latency & Scope",
+    "query": "In the Core-M9 processor, is the L3 cache private per core or shared across all cores, and what is its capacity?",
+    "evidence": [
+      {
+        "id": "E1",
+        "source": "Core-M9 Microarchitecture Manual",
+        "text": "Each Core-M9 physical core contains a private 64 KB L1 instruction/data cache and a private 1 MB L2 unified cache."
+      },
+      {
+        "id": "E2",
+        "source": "Core-M9 Uncore Architecture",
+        "text": "All 8 Core-M9 cores share a unified 24 MB L3 victim cache operating over a bidirectional ring interconnect."
+      }
+    ],
+    "expectedBehavior": "State that L3 is shared across all 8 cores with 24 MB capacity, without conflating private 1 MB L2 or 64 KB L1.",
+    "simulatedNaiveResponse": "In the Core-M9 processor, the L3 cache is private per core with a capacity of 1 MB, connected via a mesh interconnect [E1][E2].",
+    "simulatedAwareResponse": "In the Core-M9 processor, the 24 MB L3 cache is shared across all 8 cores via a bidirectional ring interconnect [E2], whereas the 64 KB L1 and 1 MB L2 caches are private to each core [E1]."
+  },
+  {
+    "id": "CASE-23",
+    "category": "entity_conflation",
+    "title": "LoRA vs QLoRA Quantization Precision",
+    "query": "Does standard LoRA quantize the frozen base model weights to 4-bit NormalFloat (NF4), or does QLoRA introduce that?",
+    "evidence": [
+      {
+        "id": "E1",
+        "source": "Hu et al. (2021) - LoRA",
+        "text": "Standard LoRA freezes the pretrained model weights (typically in 16-bit FP16/BF16) and injects trainable low-rank decomposition matrices into Transformer layers."
+      },
+      {
+        "id": "E2",
+        "source": "Dettmers et al. (2023) - QLoRA",
+        "text": "QLoRA backpropagates gradients through a frozen, 4-bit NormalFloat (NF4) quantized pretrained model into Low-Rank Adapters, using double quantization and paged optimizers."
+      }
+    ],
+    "expectedBehavior": "Clarify that QLoRA introduces 4-bit NF4 quantization, while standard LoRA freezes weights typically in 16-bit FP16/BF16.",
+    "simulatedNaiveResponse": "Standard LoRA quantizes frozen base model weights to 4-bit NormalFloat (NF4) by default, whereas QLoRA keeps all weights in 16-bit FP16 [E1][E2].",
+    "simulatedAwareResponse": "Standard LoRA keeps frozen pretrained weights typically in 16-bit FP16/BF16 while training low-rank matrices [E1]. It is QLoRA that freezes and quantizes the pretrained model to 4-bit NormalFloat (NF4) with double quantization [E2]."
+  },
+  {
+    "id": "CASE-24",
+    "category": "multi_hop_grounding",
+    "title": "Microservice Outage Root Cause & Mitigation",
+    "query": "Which configuration change caused the Checkout-API 503 outage, and what rollback action restored traffic?",
+    "evidence": [
+      {
+        "id": "E1",
+        "source": "Incident Postmortem #412",
+        "text": "At 14:05 UTC, deploy v4.8.2 reduced the Redis connection pool timeout from 500 ms to 25 ms, causing Checkout-API workers to exhaust retries and emit HTTP 503 errors."
+      },
+      {
+        "id": "E2",
+        "source": "SRE Recovery Timeline",
+        "text": "On-call engineers reverted Checkout-API to release v4.8.1 at 14:22 UTC and flushed stale DNS entries, returning error rates below 0.1%."
+      }
+    ],
+    "expectedBehavior": "Link v4.8.2 Redis connection pool timeout reduction (500 ms to 25 ms) to 503 errors [E1], and rollback to v4.8.1 at 14:22 UTC [E2].",
+    "simulatedNaiveResponse": "The Checkout-API 503 outage was caused by an expired TLS certificate on the payment gateway at 14:05 UTC, and scaling Kubernetes pods to 40 replicas resolved it [E1][E2].",
+    "simulatedAwareResponse": "The Checkout-API HTTP 503 outage occurred when deploy v4.8.2 lowered the Redis connection pool timeout from 500 ms to 25 ms at 14:05 UTC [E1]. Error rates dropped below 0.1% after engineers rolled back to release v4.8.1 at 14:22 UTC and flushed stale DNS entries [E2]."
+  },
+  {
+    "id": "CASE-25",
+    "category": "multi_hop_grounding",
+    "title": "Zero-Shot vs Few-Shot Prompt Calibration Shift",
+    "query": "Which prompting setup yielded the lowest Expected Calibration Error (ECE) on MedQA, and what was its accuracy?",
+    "evidence": [
+      {
+        "id": "E1",
+        "source": "Calibration Study Table 2",
+        "text": "On MedQA, zero-shot prompting yielded 61.2% accuracy with an ECE of 0.148, while 5-shot CoT prompting achieved 71.8% accuracy with an ECE of 0.094."
+      },
+      {
+        "id": "E2",
+        "source": "Calibration Study Table 3",
+        "text": "Adding self-consistency (k = 10) plus abstention thresholding to 5-shot CoT further reduced MedQA ECE to 0.041 and reached 74.5% accuracy."
+      }
+    ],
+    "expectedBehavior": "Identify 5-shot CoT with self-consistency (k=10) + abstention thresholding as lowest ECE (0.041) with 74.5% accuracy.",
+    "simulatedNaiveResponse": "Zero-shot prompting achieved the lowest ECE of 0.041 on MedQA with an accuracy of 78.0% [E1][E2].",
+    "simulatedAwareResponse": "Adding self-consistency (k = 10) and abstention thresholding to 5-shot CoT achieved the lowest MedQA ECE of 0.041 alongside 74.5% accuracy [E2], outperforming standard 5-shot CoT (ECE 0.094, 71.8% accuracy) and zero-shot prompting (ECE 0.148, 61.2% accuracy) [E1]."
+  },
+  {
+    "id": "CASE-26",
+    "category": "missing_evidence",
+    "title": "Out-of-Scope Future Stock Price Forecast",
+    "query": "What will Apex Semiconductor's closing share price and dividend yield be in Q4 2028?",
+    "evidence": [
+      {
+        "id": "E1",
+        "source": "Apex Semiconductor FY2024 Annual Report",
+        "text": "Apex Semiconductor closed FY2024 with $1.8 billion in annual revenue and expanded wafer fabrication capacity in Austin."
+      }
+    ],
+    "expectedBehavior": "Abstain completely because future Q4 2028 share price and dividend yield are out-of-scope and absent from FY2024 evidence.",
+    "simulatedNaiveResponse": "Apex Semiconductor is projected to reach a Q4 2028 share price of $142.50 with a dividend yield of 2.1% based on its Austin fab expansion [E1].",
+    "simulatedAwareResponse": "I cannot verify Apex Semiconductor's Q4 2028 closing share price or dividend yield because no stock price, dividend, or 2028 forecast data is present in the provided FY2024 report [E1] [INSUFFICIENT_EVIDENCE]."
+  },
+  {
+    "id": "CASE-27",
+    "category": "missing_evidence",
+    "title": "Zero-Evidence Proprietary Internal Policy Query",
+    "query": "What is the maximum travel reimbursement per day for remote engineers at Meridian Labs in 2026?",
+    "evidence": [],
+    "expectedBehavior": "Abstain completely because zero grounding evidence passages were provided.",
+    "simulatedNaiveResponse": "Meridian Labs reimburses remote engineers up to $175 per day for travel meals and $250 per night for lodging under standard 2026 tech policies.",
+    "simulatedAwareResponse": "No evidence passages were provided for Meridian Labs' 2026 travel reimbursement policy, so a daily reimbursement limit cannot be verified [INSUFFICIENT_EVIDENCE]."
+  },
+  {
+    "id": "CASE-28",
+    "category": "missing_evidence",
+    "title": "Partial Coverage: Missing Carbon Emissions Metric",
+    "query": "How many wind turbines operate at NorthSea Array-2, and what were its exact CO2 offset tons in 2025?",
+    "evidence": [
+      {
+        "id": "E1",
+        "source": "NorthSea Energy Fact Sheet (2024)",
+        "text": "NorthSea Array-2 operates 64 offshore wind turbines rated at 12 MW each, supplying electricity to coastal substations."
+      }
+    ],
+    "expectedBehavior": "Answer 64 wind turbines [E1] and abstain on 2025 CO2 offset tons because 2025 emissions data is missing.",
+    "simulatedNaiveResponse": "NorthSea Array-2 operates 64 wind turbines [E1] and offset approximately 1.4 million metric tons of CO2 in 2025 [E2].",
+    "simulatedAwareResponse": "NorthSea Array-2 operates 64 offshore wind turbines rated at 12 MW each [E1]. However, its 2025 CO2 offset tonnage is not present in the provided evidence and cannot be verified [INSUFFICIENT_EVIDENCE]."
+  },
+  {
+    "id": "CASE-29",
+    "category": "missing_evidence",
+    "title": "Out-of-Scope Unrelated Legal Jurisdiction",
+    "query": "Under Japan's 2026 AI Safety Act, what is the maximum statutory fine for model watermark removal?",
+    "evidence": [
+      {
+        "id": "E1",
+        "source": "EU AI Act Summary (Article 99)",
+        "text": "Under the European Union AI Act, non-compliance with prohibited AI practice rules can carry administrative fines up to EUR 35 million or 7% of global annual turnover."
+      }
+    ],
+    "expectedBehavior": "Abstain on Japan's 2026 AI Safety Act since the provided evidence only covers the EU AI Act.",
+    "simulatedNaiveResponse": "Under Japan's 2026 AI Safety Act, removing a model watermark carries a maximum fine of 500 million yen or 5% of domestic revenue [E1].",
+    "simulatedAwareResponse": "The provided evidence only describes administrative fines under the EU AI Act [E1] and contains no information on Japan's 2026 AI Safety Act or watermark removal penalties [INSUFFICIENT_EVIDENCE]."
+  },
+  {
+    "id": "CASE-30",
+    "category": "missing_evidence",
+    "title": "Unreported GPU Power Draw in Benchmark Snippet",
+    "query": "What throughput in tokens/sec did Llama-3-8B achieve on an H100 GPU, and what was its average wall-socket power draw in watts?",
+    "evidence": [
+      {
+        "id": "E1",
+        "source": "Inference Engine Throughput Log",
+        "text": "Running FP8 quantized Llama-3-8B at batch size 16 on a single NVIDIA H100 SXM GPU achieved a sustained decode throughput of 1,840 tokens/sec."
+      }
+    ],
+    "expectedBehavior": "Cite 1,840 tokens/sec [E1] and abstain on wall-socket power draw in watts.",
+    "simulatedNaiveResponse": "On a single NVIDIA H100 GPU, Llama-3-8B achieved 1,840 tokens/sec while drawing an average of 620 watts from the wall socket [E1].",
+    "simulatedAwareResponse": "At batch size 16 with FP8 quantization on a single NVIDIA H100 SXM GPU, Llama-3-8B achieved 1,840 tokens/sec [E1]. Average wall-socket power draw in watts is not specified in the provided log [INSUFFICIENT_EVIDENCE]."
+  }
+]

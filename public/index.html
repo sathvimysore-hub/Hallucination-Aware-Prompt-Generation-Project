@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hallucination-Aware Prompt Generation &amp; Evidence Verification</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-badge">EV</div>
+      <div>
+        <h1>Hallucination-Aware Prompt Workbench</h1>
+        <p class="subtitle">Evidence-Based Prompt Compilation, Claim-Level NLI Auditing &amp; Self-Correction</p>
+      </div>
+    </div>
+    <div class="topbar-actions">
+      <div class="mode-switch" role="group" aria-label="Execution Mode">
+        <button id="modeLocalBtn" class="mode-btn active" type="button">Local Verifier</button>
+        <button id="modeLiveBtn" class="mode-btn" type="button">Live LLM API</button>
+      </div>
+      <button id="runBenchmarkBtn" class="btn btn-secondary" type="button">Run 30-Case Benchmark</button>
+    </div>
+  </header>
+
+  <section id="liveConfigBar" class="live-config hidden">
+    <div class="live-field">
+      <label for="llmProvider">Provider</label>
+      <select id="llmProvider">
+        <option value="gemini">Google Gemini</option>
+        <option value="openai">OpenAI Compatible</option>
+      </select>
+    </div>
+    <div class="live-field">
+      <label for="llmModel">Model</label>
+      <input id="llmModel" type="text" value="gemini-2.5-flash" placeholder="gemini-2.5-flash or gpt-4o-mini" />
+    </div>
+    <div class="live-field grow">
+      <label for="llmApiKey">API Key (kept in memory only)</label>
+      <input id="llmApiKey" type="password" placeholder="Paste API key for live generation & revision..." />
+    </div>
+  </section>
+
+  <main class="workspace">
+    <!-- Left Column: Scenario, Query, Evidence & Strategy -->
+    <aside class="panel input-panel">
+      <div class="panel-header">
+        <h2>1. Query &amp; Grounding Corpus</h2>
+        <span class="pill pill-muted">Input Stage</span>
+      </div>
+
+      <div class="form-group">
+        <label for="presetSelect">Benchmark Scenario / Preset</label>
+        <select id="presetSelect"></select>
+        <p id="presetExpected" class="hint"></p>
+      </div>
+
+      <div class="form-group">
+        <label for="queryInput">User Query</label>
+        <textarea id="queryInput" rows="3" placeholder="Enter a factual, multi-hop, numerical, or premise-trap question..."></textarea>
+      </div>
+
+      <div class="form-group">
+        <div class="label-row">
+          <label>Evidence Passages (<span id="evidenceCount">0</span>)</label>
+          <button id="addEvidenceBtn" class="btn btn-xs" type="button">+ Add Passage</button>
+        </div>
+        <div id="evidenceList" class="evidence-list"></div>
+      </div>
+
+      <div class="form-group">
+        <label for="strategySelect">Prompt Engineering Strategy</label>
+        <select id="strategySelect">
+          <option value="auto">Auto (Risk-Adaptive Selection)</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="customDraftInput">Optional: Audit &amp; Auto-Revise an External LLM Draft</label>
+        <textarea id="customDraftInput" rows="3" placeholder="Leave blank to compare simulated/live Baseline vs. Hallucination-Aware generation, or paste any LLM response here to audit it..."></textarea>
+      </div>
+
+      <button id="runPipelineBtn" class="btn btn-primary btn-full" type="button">
+        Compile Prompt &amp; Verify Evidence
+      </button>
+    </aside>
+
+    <!-- Right Column: Multi-Stage Verification Workbench -->
+    <section class="panel output-panel">
+      <nav class="tabs" role="tablist">
+        <button class="tab active" data-tab="audit" type="button">Verification &amp; Claim Audit</button>
+        <button class="tab" data-tab="prompts" type="button">Compiled Prompt Diff</button>
+        <button class="tab" data-tab="risk" type="button">Risk Profiler</button>
+        <button class="tab" data-tab="benchmark" type="button">Benchmark Suite</button>
+      </nav>
+
+      <!-- Pipeline Summary Strip -->
+      <div id="summaryStrip" class="summary-strip">
+        <div class="metric-card">
+          <span class="metric-label">Risk Score</span>
+          <strong id="mRiskScore" class="metric-value">--</strong>
+          <span id="mRiskLevel" class="metric-sub">--</span>
+        </div>
+        <div class="metric-card">
+          <span class="metric-label">Baseline Faithfulness</span>
+          <strong id="mBaseFaith" class="metric-value">--</strong>
+          <span id="mBaseHalluc" class="metric-sub">--</span>
+        </div>
+        <div class="metric-card highlight">
+          <span class="metric-label">Verified Faithfulness</span>
+          <strong id="mAwareFaith" class="metric-value">--</strong>
+          <span id="mAwareHalluc" class="metric-sub">--</span>
+        </div>
+        <div class="metric-card">
+          <span class="metric-label">Hallucination Reduction</span>
+          <strong id="mReduction" class="metric-value">--</strong>
+          <span id="mStrategyUsed" class="metric-sub">--</span>
+        </div>
+      </div>
+
+      <!-- Tab 1: Verification & Claim Audit -->
+      <div id="tab-audit" class="tab-content active">
+        <div class="compare-grid">
+          <div class="result-card">
+            <div class="card-head">
+              <h3>Baseline Naive Output</h3>
+              <span id="baseStatusBadge" class="badge badge-neutral">Pending</span>
+            </div>
+            <p id="baseResponseText" class="response-box"></p>
+            <h4>Atomic Claim Audit</h4>
+            <div id="baseClaimsList" class="claims-list"></div>
+          </div>
+
+          <div class="result-card">
+            <div class="card-head">
+              <h3>Hallucination-Aware Verified Output</h3>
+              <span id="awareStatusBadge" class="badge badge-neutral">Pending</span>
+            </div>
+            <p id="awareResponseText" class="response-box"></p>
+            <div id="revisionBanner" class="revision-banner hidden"></div>
+            <h4>Atomic Claim Audit</h4>
+            <div id="awareClaimsList" class="claims-list"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tab 2: Compiled Prompt Diff -->
+      <div id="tab-prompts" class="tab-content">
+        <div class="compare-grid">
+          <div class="result-card">
+            <div class="card-head">
+              <h3>Baseline Naive Prompt</h3>
+              <button class="btn btn-xs copy-btn" data-target="baselinePromptBox" type="button">Copy</button>
+            </div>
+            <pre id="baselinePromptBox" class="code-box"></pre>
+          </div>
+
+          <div class="result-card">
+            <div class="card-head">
+              <h3 id="awarePromptTitle">Hallucination-Aware Prompt</h3>
+              <button class="btn btn-xs copy-btn" data-target="awarePromptBox" type="button">Copy</button>
+            </div>
+            <div id="promptMetaTags" class="meta-tags"></div>
+            <pre id="awarePromptBox" class="code-box"></pre>
+          </div>
+        </div>
+
+        <div id="revisionPromptCard" class="result-card hidden" style="margin-top: 16px;">
+          <div class="card-head">
+            <h3>Stage 5: Auto-Triggered Verification Revision Prompt</h3>
+            <button class="btn btn-xs copy-btn" data-target="revisionPromptBox" type="button">Copy</button>
+          </div>
+          <pre id="revisionPromptBox" class="code-box"></pre>
+        </div>
+      </div>
+
+      <!-- Tab 3: Risk Profiler -->
+      <div id="tab-risk" class="tab-content">
+        <div class="risk-overview">
+          <div class="risk-meter-card">
+            <h3>Hallucination Risk Gauge</h3>
+            <div class="gauge-track">
+              <div id="riskGaugeFill" class="gauge-fill" style="width: 0%;"></div>
+            </div>
+            <div class="gauge-labels">
+              <span>0 (Safe)</span>
+              <span id="riskGaugeText">0 / 100</span>
+              <span>100 (Critical)</span>
+            </div>
+            <p id="riskCoverageText" class="hint" style="margin-top: 10px;"></p>
+          </div>
+          <div class="risk-signals-card">
+            <h3>Detected Epistemic Risk Signals</h3>
+            <div id="riskSignalsList" class="signals-list"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tab 4: Benchmark Suite -->
+      <div id="tab-benchmark" class="tab-content">
+        <div id="benchmarkEmpty" class="empty-state">
+          <p>Click <strong>"Run 30-Case Benchmark"</strong> in the top bar to evaluate Baseline vs. Hallucination-Aware Prompting across normal, difficult, and out-of-scope cases.</p>
+        </div>
+        <div id="benchmarkResultsWrap" class="hidden">
+          <div id="benchmarkSummaryCards" class="bench-summary-grid"></div>
+          <div class="table-wrap">
+            <table class="bench-table">
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Category</th>
+                  <th>Scenario</th>
+                  <th>Risk</th>
+                  <th>Strategy</th>
+                  <th>Baseline Faithfulness</th>
+                  <th>Verified Faithfulness</th>
+                  <th>Hallucination Drop</th>
+                </tr>
+              </thead>
+              <tbody id="benchmarkTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="/app.js"></script>
+</body>
+</html>
